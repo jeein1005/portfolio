@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import gsap from 'gsap';
 import { Navbar } from './components/Navbar';
 import { IntroView } from './components/IntroView';
 import { QuizSection } from './components/QuizSection';
@@ -17,7 +18,13 @@ const STORAGE_KEY = 'match_my_dev_quiz_answers';
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'quiz' | 'projects' | 'about'>('quiz');
+  const [scrollSection, setScrollSection] = useState<'about' | 'projects'>('about');
   const [quizStep, setQuizStep] = useState<'intro' | 'question' | 'result'>('intro');
+
+  const pageTransitionRef = useRef<HTMLDivElement>(null);
+  const isScrollingByClickRef = useRef(false);
+  const scrollLockTimerRef = useRef<number | null>(null);
+
   const [answers, setAnswers] = useState<Record<number, 'A' | 'B'>>(() => {
     try {
       const saved = sessionStorage.getItem(STORAGE_KEY);
@@ -79,13 +86,18 @@ export default function App() {
     setActiveTab(route.tab);
     setQuizStep(route.step);
 
+    if (route.tab === 'projects') {
+      setScrollSection('projects');
+    } else if (route.tab === 'about') {
+      setScrollSection('about');
+    }
+
     if (route.step === 'result') {
       try {
         const saved = sessionStorage.getItem(STORAGE_KEY);
         if (saved) {
           setAnswers(JSON.parse(saved));
         } else {
-          // Default answers so ResultView renders immediately on direct link
           const fallback = { 1: 'A' as const, 2: 'A' as const, 3: 'A' as const, 4: 'B' as const };
           setAnswers(fallback);
           sessionStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
@@ -96,6 +108,24 @@ export default function App() {
     }
 
     if (shouldScroll) {
+      // 메뉴 클릭으로 자동 스크롤 이동하는 동안 스크롤 스파이 감지 일시 잠금
+      isScrollingByClickRef.current = true;
+      if (scrollLockTimerRef.current) {
+        window.clearTimeout(scrollLockTimerRef.current);
+      }
+
+      const unlockScrollSpy = () => {
+        isScrollingByClickRef.current = false;
+        window.removeEventListener('scrollend', unlockScrollSpy);
+        window.removeEventListener('wheel', unlockScrollSpy);
+        window.removeEventListener('touchstart', unlockScrollSpy);
+      };
+
+      window.addEventListener('scrollend', unlockScrollSpy, { once: true });
+      window.addEventListener('wheel', unlockScrollSpy, { once: true, passive: true });
+      window.addEventListener('touchstart', unlockScrollSpy, { once: true, passive: true });
+      scrollLockTimerRef.current = window.setTimeout(unlockScrollSpy, 850);
+
       if (route.tab === 'projects') {
         setTimeout(() => {
           const el = document.getElementById('projects');
@@ -130,7 +160,6 @@ export default function App() {
   // Initial route resolution on mount & Browser PopState listener
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      // Resolve initial route from current URL
       applyRoute(window.location.pathname, window.location.hash, window.location.search, false);
 
       const handlePopState = () => {
@@ -138,9 +167,52 @@ export default function App() {
       };
 
       window.addEventListener('popstate', handlePopState);
-      return () => window.removeEventListener('popstate', handlePopState);
+      return () => {
+        window.removeEventListener('popstate', handlePopState);
+        if (scrollLockTimerRef.current) {
+          window.clearTimeout(scrollLockTimerRef.current);
+        }
+      };
     }
   }, [applyRoute]);
+
+  // 스크롤 위치에 따라 About Me / Projects 메뉴 불빛 자동 전환
+  useEffect(() => {
+    if (activeTab !== 'about' && activeTab !== 'projects') return;
+
+    const handleScroll = () => {
+      // 메뉴 클릭 후 자동 스크롤 이동 중에는 활성 탭 변경 무시
+      if (isScrollingByClickRef.current) return;
+
+      const projectsEl = document.getElementById('projects');
+      if (!projectsEl) return;
+
+      const rect = projectsEl.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.45) {
+        setScrollSection('projects');
+      } else {
+        setScrollSection('about');
+      }
+    };
+
+    // 초기 마운트 시에는 applyRoute가 설정한 탭을 유지하고, 이후 수동 스크롤부터 감지
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [activeTab]);
+
+  // GSAP 페이지 전환 페이드 인
+  useEffect(() => {
+    if (!pageTransitionRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        pageTransitionRef.current,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.4, ease: 'power2.out' }
+      );
+    }, pageTransitionRef);
+
+    return () => ctx.revert();
+  }, [activeTab, quizStep]);
 
   const handleStartQuiz = () => {
     navigateTo('/quiz/question');
@@ -176,6 +248,9 @@ export default function App() {
     }
   };
 
+  // Navbar에 표시할 최종 활성 탭
+  const highlightedTab = activeTab === 'quiz' ? 'quiz' : scrollSection;
+
   return (
     <div className="relative min-h-screen flex flex-col font-sans selection:bg-pink-300 selection:text-slate-900 overflow-x-hidden">
       {/* Heart loading screen on first load */}
@@ -190,7 +265,7 @@ export default function App() {
       <div className="app-container flex-1 flex flex-col relative z-10">
         {/* Fixed Top Navigation Bar */}
         <Navbar
-          activeTab={activeTab}
+          activeTab={highlightedTab}
           onNavigate={handleNavigate}
           onResetQuiz={quizStep !== 'intro' ? handleResetQuiz : undefined}
           quizStep={quizStep}
@@ -198,7 +273,7 @@ export default function App() {
 
         {/* Main Content Area */}
         <main className="flex-1 flex flex-col items-center justify-center relative z-10 w-full">
-          <div key={activeTab} className="w-full animate-fade-in">
+          <div ref={pageTransitionRef} className="w-full">
             {/* TAB 1: QUIZ FLOW */}
             {activeTab === 'quiz' && (
               <>
