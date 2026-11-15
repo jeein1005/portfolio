@@ -40,7 +40,7 @@ export const FlipCard: React.FC<FlipCardProps> = ({
       aria-pressed={isFlipped}
       onClick={handleToggleFlip}
       onKeyDown={handleKeyDown}
-      className={`group cursor-pointer select-none [perspective:1000px] focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 rounded-lg ${className}`}
+      className={`group cursor-pointer select-none aspect-[3/4] [perspective:1000px] focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 rounded-lg ${className}`}
     >
       {/* grid를 사용해 앞면과 뒷면을 같은 셀(col-start-1 row-start-1)에 겹쳐 높이 동기화 */}
       <div

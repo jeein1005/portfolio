@@ -90,7 +90,7 @@ export const RetroFrameCard: React.FC<RetroFrameCardProps> = ({
         <CornerScoop position="bl" frameColor={frameColor} />
         <CornerScoop position="br" frameColor={frameColor} />
 
-        <div className="relative z-0">{children}</div>
+        <div className="relative h-full z-0">{children}</div>
       </div>
     </div>
   );
