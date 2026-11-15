@@ -221,11 +221,9 @@
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px); /* 살짝 아래에서 위로 올라오는 효과 */
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 

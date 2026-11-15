@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ProfileCard } from './about/ProfileCard';
 import { TechStackCard } from './about/TechStackCard';
 import { CareerCard } from './about/CareerCard';

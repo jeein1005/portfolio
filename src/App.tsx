@@ -197,7 +197,7 @@ export default function App() {
         />
 
         {/* Main Content Area */}
-        <main className="flex-1 flex flex-col items-center justify-center relative z-10 w-full px-3 sm:px-6 lg:px-8">
+        <main className="flex-1 flex flex-col items-center justify-center relative z-10 w-full">
           <div key={activeTab} className="w-full animate-fade-in">
             {/* TAB 1: QUIZ FLOW */}
             {activeTab === 'quiz' && (

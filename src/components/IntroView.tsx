@@ -20,7 +20,7 @@ export const IntroView: React.FC<IntroViewProps> = ({ onStartQuiz, onNavigate })
   }, []);
 
   return (
-    <div ref={containerRef} className="relative z-10 w-full">
+    <div ref={containerRef} className="relative z-10 w-full h-dvh overflow-y-hidden">
       {/* Decorative Stickers positioned around the hero like in the screenshots */}
       <div className="absolute top-12 left-6 md:left-12">
         <DaisyFlower size={194} className="animate-spin-slow" />
