@@ -32,7 +32,7 @@ export const BentoCard: React.FC<BentoCardProps> = ({
 }) => {
   return (
     <div
-      className={`relative rounded-2xl border-2 border-black bg-gradient-to-b from-white/95 via-[#fff3f7]/90 to-[#ffe7f1]/95 backdrop-blur-md transition-all p-6 sm:p-8 flex flex-col justify-between overflow-hidden ${className}`}
+      className={`relative rounded-2xl border-2 border-black bg-gradient-to-b from-white/95 via-[#fff3f7]/90 to-[#ffe7f1]/95 backdrop-blur-md transition-all p-3.5 sm:p-8 flex flex-col justify-between overflow-hidden ${className}`}
     >
       {/* Liquid Glass Highlight */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/60 to-transparent rounded-t-2xl" />

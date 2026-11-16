@@ -128,7 +128,7 @@ export const Rainbow: React.FC<IconProps & { fill?: string }> = ({
 
 export const BackgroundClouds: React.FC = () => {
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
       <img src="/assets/bg-cloud.webp" alt="Background Clouds" className="w-full h-full object-cover" />
     </div>
   );

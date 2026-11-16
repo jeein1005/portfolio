@@ -38,7 +38,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       </div>
 
       {/* Bento Grid Layout */}
-      <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-3 md:gap-6">
         <ProfileCard />
         <TechStackCard />
         <CareerCard />

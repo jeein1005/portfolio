@@ -44,7 +44,7 @@ export const FlipCard: React.FC<FlipCardProps> = ({
     >
       {/* grid를 사용해 앞면과 뒷면을 같은 셀(col-start-1 row-start-1)에 겹쳐 높이 동기화 */}
       <div
-        className={`grid grid-cols-1 grid-rows-1 w-full h-full transition-transform duration-[800ms] ease-[cubic-bezier(0.175,0.885,0.32,1.275)] [transform-style:preserve-3d] [@media(hover:hover)]:group-hover:[transform:rotateY(180deg)] ${
+        className={`grid grid-cols-1 grid-rows-1 w-full h-full transition-transform duration-[800ms] ease-[cubic-bezier(0.175,0.885,0.32,1.275)] [transform-style:preserve-3d] translate-z-0 [@media(hover:hover)]:group-hover:[transform:rotateY(180deg)] ${
           isFlipped ? '[transform:rotateY(180deg)]' : ''
         }`}
       >

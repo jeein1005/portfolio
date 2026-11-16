@@ -12,7 +12,7 @@ export const ProjectsSection: React.FC = () => {
       </div>
 
       <div id="projects" className="w-full scroll-mt-24 relative flex flex-col justify-between">
-        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 relative z-10 text-left my-auto">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 relative z-10 text-left my-auto">
           {BRAND_PROJECTS.map((item, index) => (
             <FlipCard
               key={item.id ?? item.title ?? index}
