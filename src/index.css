@@ -81,15 +81,17 @@
   font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 400;
   color: #ffccd5;
-  text-shadow: 
-    -2px -2px 0 #000,
-    2px -2px 0 #000,
-    -2px 2px 0 #000,
-    2px 2px 0 #000,
-    4px 4px 0 #000,
-    6px 6px 0 #000,
-    8px 8px 0 rgba(0, 0, 0, 0.2);
   letter-spacing: 0.02em;
+  
+  --s: clamp(1px, 0.01em, 2px);
+  text-shadow:
+    calc(var(--s) * -1) calc(var(--s) * -1) 0 #000,
+    var(--s)            calc(var(--s) * -1) 0 #000,
+    calc(var(--s) * -1) var(--s)            0 #000,
+    var(--s)            var(--s)            0 #000,
+    calc(var(--s) * 2)  calc(var(--s) * 2)  0 #000,
+    calc(var(--s) * 3)  calc(var(--s) * 3)  0 #000,
+    calc(var(--s) * 4)  calc(var(--s) * 4)  0 rgba(0, 0, 0, 0.2);
 }
 
 /* Decorative cursive connector in Alex Brush */
@@ -157,7 +159,7 @@
   font: var(--font_0);
   color: rgb(var(--color_14));
   letter-spacing: -0.04em;
-  font-size: max(70px, min(327px, calc(220 * var(--theme-spx-ratio) * 1px)));
+  font-size: clamp(70px, 12vw, 327px);
 }
 
 /* Floating stickers */

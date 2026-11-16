@@ -20,12 +20,12 @@ export const IntroView: React.FC<IntroViewProps> = ({ onStartQuiz, onNavigate })
   }, []);
 
   return (
-    <div ref={containerRef} className="relative z-10 w-full h-dvh overflow-y-hidden">
+    <div ref={containerRef} className="relative z-10 w-full h-dvh overflow-hidden">
       {/* Decorative Stickers positioned around the hero like in the screenshots */}
-      <div className="absolute top-12 left-6 md:left-12">
+      <div className="absolute top-14 left-6 md:left-12">
         <DaisyFlower size={194} className="animate-spin-slow" />
       </div>
-      <div className="absolute top-45 left-1/2 md:left-1/2 md:ml-100">
+      <div className="absolute top-40 left-1/2 md:top-60 lg:left-1/2 lg:ml-100">
         <RetroSmiley size={64} />
       </div>
       <div className="absolute z-5 bottom-30 left-40 md:left-40">
@@ -46,20 +46,20 @@ export const IntroView: React.FC<IntroViewProps> = ({ onStartQuiz, onNavigate })
       <div className="absolute bottom-50 left-8 md:left-100">
         <SparkleStar size={68} className="animate-float-pulse" />
       </div>
-      <div className="absolute top-90 left-1/2 md:ml-180">
+      <div className="absolute top-80 left-1/2 ml-40 md:ml-180">
         <SparkleStar size={66} className="animate-float-pulse [--motion-pulse-offset:0.12;]" />
       </div>
       <div className="absolute bottom-30 right-10 md:right-24 [transform:rotate(45deg)]">
-        <DaisyFlower size={124} className="animate-spin-slow" />
+        <DaisyFlower size={144} className="animate-spin-slow" />
       </div>
-      <div className="absolute -bottom-40 right-1/2 md:mr-100">
+      <div className="absolute -bottom-10 -left-10 md:left-auto md:mr-40 2xl:-bottom-20 2xl:right-1/2 2xl:mr-100">
         <Rainbow size={673} />
       </div>
-      <div className="absolute -top-60 left-1/2 md:ml-60 sticker-rainbow">
+      <div className="absolute hidden md:block md:-top-5 md:-right-10 2xl:-top-40 2xl:right-auto 2xl:left-1/2 2xl:ml-60 sticker-rainbow">
         <Rainbow size={875} />
       </div>
 
-      <div className="w-full max-w-7xl mx-auto px-4 pt-20 pb-16 min-h-[calc(100vh-80px)] flex flex-col justify-center items-center">
+      <div className="w-full max-w-7xl mx-auto px-4 pt-20 pb-16 min-h-full flex flex-col justify-center items-center">
         {/* Intro Header */}
         <div className="text-center mb-8 relative">
           <h1
@@ -76,8 +76,7 @@ export const IntroView: React.FC<IntroViewProps> = ({ onStartQuiz, onNavigate })
           </h1>
 
           <p className="font-sans-body text-sm md:text-base text-slate-800 font-medium max-w-xl mx-auto leading-relaxed mt-8">
-            시각적인 편안함과 안정적인 기능.
-            <br className="hidden sm:inline" />
+            시각적인 편안함과 안정적인 기능.<br />
             사용자와 맞닿는 화면을 세심하게 빚어내는&nbsp;
             <br className="sm:hidden" />
             UI/UX 개발자의 포트폴리오입니다.
