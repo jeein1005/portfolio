@@ -159,7 +159,7 @@
   font: var(--font_0);
   color: rgb(var(--color_14));
   letter-spacing: -0.04em;
-  font-size: clamp(70px, 12vw, 327px);
+  font-size: clamp(70px, 12vw, 285px);
 }
 
 /* Floating stickers */

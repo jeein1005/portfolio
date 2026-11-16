@@ -59,7 +59,7 @@ export const IntroView: React.FC<IntroViewProps> = ({ onStartQuiz, onNavigate })
         <Rainbow size={875} />
       </div>
 
-      <div className="w-full max-w-7xl mx-auto px-4 pt-20 pb-16 min-h-full flex flex-col justify-center items-center">
+      <div className="w-full max-w-7xl mx-auto px-4 pt-20 pb-16 md:px-0 min-h-full flex flex-col justify-center items-center">
         {/* Intro Header */}
         <div className="text-center mb-8 relative">
           <h1
