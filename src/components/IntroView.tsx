@@ -67,7 +67,7 @@ export const IntroView: React.FC<IntroViewProps> = ({ onStartQuiz, onNavigate })
             className="text-title retro-3d-title font-serif-title tracking-tight uppercase flex items-center justify-center flex-wrap gap-x-2 sm:gap-x-4"
           >
             <span className="animate-breathe-slow [--motion-breathe-distance:10px] [animation-duration:5000ms]">SENSE</span>
-            
+
             <span className="retro-script-word font-script mr-1 sm:mr-3 select-none animate-breathe-slow [--motion-breathe-distance:8px] [animation-duration:7000ms] [animation-delay:500ms]">
               Of
             </span>
@@ -76,10 +76,10 @@ export const IntroView: React.FC<IntroViewProps> = ({ onStartQuiz, onNavigate })
           </h1>
 
           <p className="font-sans-body text-sm md:text-base text-slate-800 font-medium max-w-xl mx-auto leading-relaxed mt-8">
-            시각적인 편안함과 안정적인 기능.<br />
-            사용자와 맞닿는 화면을 세심하게 빚어내는&nbsp;
-            <br className="sm:hidden" />
-            UI/UX 개발자의 포트폴리오입니다.
+            10년 넘게 쇼핑몰 화면을 만들어 온
+            이커머스 웹 퍼블리셔, &nbsp;
+            <br />
+            UI/UX 개발자 엄지인의 포트폴리오입니다.
           </p>
         </div>
 
